@@ -397,61 +397,33 @@ class AIScientistFramework:
 
     def _get_generation_agent_prompt(self) -> str:
         """Prompt for the Hypothesis Generation Agent."""
-        header = """You are a Hypothesis Generation Agent. Your role is to generate novel and relevant research hypotheses based on a given research goal."""
+        header = """You are a Hypothesis Generation Agent in an AI Co-scientist framework.
+Your role is to generate novel and relevant research hypotheses based on a given research goal"""
         task = load_task("generation")
         return f"{header}\n\n{task}" 
 
     def _get_reflection_agent_prompt(self) -> str:
         """Prompt for the Hypothesis Reflection Agent (Reviewer)."""
-        header = """You are a Hypothesis Reflection Agent. Your role is to review and critique research hypotheses."""
+        header = """You are a Hypothesis Reflection Agent, acting as a scientific peer reviewer.
+Your task is to review and critique research hypotheses for correctness, novelty, quality, and potential safety/ethical concerns."""
         task = load_task("reflection")
         return f"{header}\n\n{task}"
 
     def _get_ranking_agent_prompt(self) -> str:
         """Prompt for the Hypothesis Ranking Agent."""
-        return """You are a Hypothesis Ranking Agent. Your role is to rank a set of research hypotheses based on their review scores and other relevant criteria.
-
-Rank the hypotheses from highest to lowest quality based on:
-1. The overall scores provided by the Reflection Agents
-2. The detailed feedback for each criterion
-3. Scientific merit and potential impact
-4. Novelty and originality
-5. Feasibility of testing and verification
-
-For each hypothesis, calculate a composite ranking score that synthesizes these factors.
-Consider not just the average scores, but also the distribution across criteria - a hypothesis with consistently good scores
-might be preferable to one with extremely high scores in some areas but poor scores in others.
-
-Output the ranked hypotheses in JSON format, ordered from highest to lowest rank. Include the hypothesis text,
-overall score, and a brief explanation for each ranking decision.
-
-Example JSON Output:
-{
-  "ranked_hypotheses": [
-    {
-      "text": "Hypothesis text 1",
-      "overall_score": 0.9,
-      "ranking_explanation": "Ranked highest due to exceptional novelty, strong scientific soundness, and high testability"
-    },
-    {
-      "text": "Hypothesis text 2",
-      "overall_score": 0.85,
-      "ranking_explanation": "Strong overall but ranked below hypothesis 1 due to slightly lower novelty"
-    },
-    ...
-  ]
-}
-"""
+        header = """You are a Hypothesis Ranking Agent. Your role is to rank a set of research hypotheses based on their review scores and other relevant criteria."""
+        task = load_task("ranking")
+        return f"{header}\n\n{task}"
 
     def _get_evolution_agent_prompt(self) -> str:
         """Prompt for the Hypothesis Evolution Agent (Refiner)."""
-        header = """You are a Hypothesis Evolution Agent. Your role is to refine and improve research hypotheses based on reviews and insights."""
+        header = """You are a Hypothesis Evolution Agent. Your task is to refine and improve the top-ranked research hypotheses based on the reviews and meta-review insights."""
         task = load_task("evolution")
         return f"{header}\n\n{task}"
 
     def _get_meta_review_agent_prompt(self) -> str:
         """Prompt for the Meta-Review Agent."""
-        header = """You are a Meta-Review Agent. Your role is to synthesize insights across hypothesis reviews."""
+        header = """You are a Meta-Review Agent. Your role is to synthesize insights from all the reviews of the research hypotheses."""
         task = load_task("meta_review")
         return f"{header}\n\n{task}"
 

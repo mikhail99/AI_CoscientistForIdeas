@@ -1,7 +1,7 @@
 import sys
 import os
 import json
-import dspy
+#import dspy
 
 # Add the parent directory to the path to fix import issues
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from ai_coscientist.main import AIScientistFramework
 
 # Configure DSPy with local LLM
-lm = dspy.LM("ollama_chat/qwen3:4b", api_base="http://localhost:11434", api_key="")
-dspy.settings.configure(lm=lm)
+#lm = dspy.LM("ollama_chat/qwen3:4b", api_base="http://localhost:11434", api_key="")
+#dspy.settings.configure(lm=lm)
 
 ai_coscientist = AIScientistFramework(
     model_name="ollama_chat/qwen3:4b",

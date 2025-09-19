@@ -1,0 +1,30 @@
+Rank the hypotheses from highest to lowest quality based on:
+1. The overall scores provided by the Reflection Agents
+2. The detailed feedback for each criterion
+3. Scientific merit and potential impact
+4. Novelty and originality
+5. Feasibility of testing and verification
+
+For each hypothesis, calculate a composite ranking score that synthesizes these factors.
+Consider not just the average scores, but also the distribution across criteria - a hypothesis with consistently good scores
+might be preferable to one with extremely high scores in some areas but poor scores in others.
+
+Output the ranked hypotheses in JSON format, ordered from highest to lowest rank. Include the hypothesis text,
+overall score, and a brief explanation for each ranking decision.
+
+Example JSON Output:
+{
+  "ranked_hypotheses": [
+    {
+      "text": "Hypothesis text 1",
+      "overall_score": 0.9,
+      "ranking_explanation": "Ranked highest due to exceptional novelty, strong scientific soundness, and high testability"
+    },
+    {
+      "text": "Hypothesis text 2",
+      "overall_score": 0.85,
+      "ranking_explanation": "Strong overall but ranked below hypothesis 1 due to slightly lower novelty"
+    },
+    ...
+  ]
+}

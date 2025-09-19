@@ -92,6 +92,8 @@ class SemanticEnhancedAIScientistFramework(AIScientistFramework):
         """Enhanced prompt for the Hypothesis Generation Agent with semantic search context."""
         return """You are a Hypothesis Generation Agent in an AI Co-scientist framework.
 Your role is to generate novel and relevant research hypotheses based on a given research goal.
+Use the provided relevant papers to inform your hypothesis generation:
+{relevant_papers}
 
 Consider current scientific literature and knowledge in the domain.
 Focus on generating hypotheses that are:
@@ -101,8 +103,6 @@ Focus on generating hypotheses that are:
 - Scientifically sound
 - Specific and well-defined
 
-Use the provided relevant papers to inform your hypothesis generation:
-{relevant_papers}
 
 Each hypothesis should:
 1. Challenge existing assumptions or extend current knowledge in the field
