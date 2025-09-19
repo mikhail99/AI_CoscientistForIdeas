@@ -1213,7 +1213,7 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
 
                 if hy_text:
                     # Find matching hypothesis and assign cluster
-                    for hy in self.hypotheses:
+                    for hy in hypotheses:
                         if (
                             isinstance(hy, Hypothesis)
                             and hy.text == hy_text
