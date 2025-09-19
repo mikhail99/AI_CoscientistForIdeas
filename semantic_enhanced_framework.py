@@ -82,7 +82,7 @@ class SemanticEnhancedAIScientistFramework(AIScientistFramework):
         """
         relevant_papers = self._get_relevant_papers(query)
         try:
-            return prompt.format(relevant_papers=relevant_papers)
+            return prompt.replace("{relevant_papers}", relevant_papers)
         except KeyError:
             # If the prompt doesn't have {relevant_papers} placeholder, return as is
             logger.warning("Prompt doesn't have {relevant_papers} placeholder, returning original prompt")
