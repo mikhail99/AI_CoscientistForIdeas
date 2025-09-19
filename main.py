@@ -1439,15 +1439,19 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
                 )
 
                 # --- Evolution ---
-                top_hypotheses_for_evolution = self.hypotheses[
-                    : min(self.evolution_top_k, len(self.hypotheses))
-                ]  # Evolve top k
+                top_k = min(self.evolution_top_k, len(self.hypotheses))
+                top_hypotheses_for_evolution = self.hypotheses[:top_k]
+                non_elite_hypotheses = self.hypotheses[top_k:]
+
                 logger.debug(
                     f"Evolving top {len(top_hypotheses_for_evolution)} hypotheses"
                 )
-                self.hypotheses = self._run_evolution_phase(
+                evolved_hypotheses = self._run_evolution_phase(
                     top_hypotheses_for_evolution, meta_review_data
                 )
+
+                # Recombine hypotheses
+                self.hypotheses = evolved_hypotheses + non_elite_hypotheses
 
                 # Re-run Reflection and Ranking on evolved hypotheses
                 self.hypotheses = self._run_reflection_phase(
