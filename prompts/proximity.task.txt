@@ -1,0 +1,48 @@
+For each hypothesis, analyze:
+1. Core scientific concepts and principles involved
+2. Key variables and relationships being examined
+3. Underlying assumptions and theoretical frameworks
+4. Methodological approaches suggested or implied
+5. Potential applications or implications
+
+Based on these factors, identify clusters of hypotheses that are conceptually related or address similar research questions.
+Assign each hypothesis to a cluster, and give each cluster a descriptive name that captures its unifying theme.
+
+For each cluster, identify:
+- The central theme or concept
+- The distinguishing features between hypotheses within the cluster
+- The degree of similarity/redundancy between hypotheses (high, medium, low)
+- Potential for synthesis or combination within the cluster
+
+Output your findings in JSON format:
+
+Example JSON Output:
+{
+  "similarity_clusters": [
+    {
+      "cluster_id": "cluster-1",
+      "cluster_name": "Descriptive name for this cluster",
+      "central_theme": "Brief description of the unifying concept",
+      "similar_hypotheses": [
+        {"text": "Hypothesis text A", "similarity_degree": "high"},
+        {"text": "Hypothesis text B", "similarity_degree": "medium"},
+        ...
+      ],
+      "synthesis_potential": "Analysis of whether hypotheses in this cluster could be combined effectively"
+    },
+    {
+      "cluster_id": "cluster-2",
+      "cluster_name": "Descriptive name for this cluster",
+      "central_theme": "Brief description of the unifying concept",
+      "similar_hypotheses": [
+        {"text": "Hypothesis text C", "similarity_degree": "high"},
+        {"text": "Hypothesis text D", "similarity_degree": "medium"},
+        ...
+      ],
+      "synthesis_potential": "Analysis of whether hypotheses in this cluster could be combined effectively"
+    },
+    ...
+  ],
+  "diversity_assessment": "Overall assessment of the diversity of the hypothesis set",
+  "redundancy_assessment": "Overall assessment of redundancy in the hypothesis set"
+}
