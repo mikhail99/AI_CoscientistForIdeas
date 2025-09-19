@@ -1,2 +1,1 @@
-- Make tournament_size effective and seed randomness.
 - Add a retriever interface and optional dependency guard for semantic mode.

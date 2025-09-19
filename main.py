@@ -244,6 +244,7 @@ class AIScientistFramework:
         tournament_size (int): Number of hypotheses to include in each tournament round.
         hypotheses_per_generation (int): Number of hypotheses to generate initially.
         evolution_top_k (int): Number of top hypotheses to evolve in each iteration.
+        seed (Optional[int]): Random seed for reproducible runs.
     """
 
     def __init__(
@@ -255,8 +256,20 @@ class AIScientistFramework:
         tournament_size: int = 8,
         hypotheses_per_generation: int = 10,
         evolution_top_k: int = 3,
+        seed: Optional[int] = None,
     ) -> None:
-        """Initialize the AIScientistFramework system with configuration parameters."""
+        """Initialize the AIScientistFramework system with configuration parameters.
+        
+        Args:
+            model_name: Name of the LLM model to use for agents.
+            max_iterations: Maximum number of iterations for the research workflow.
+            base_path: Base path for saving agent states.
+            verbose: Enable verbose logging.
+            tournament_size: Number of hypotheses to include in each tournament round.
+            hypotheses_per_generation: Number of hypotheses to generate initially.
+            evolution_top_k: Number of top hypotheses to evolve in each iteration.
+            seed: Random seed for reproducible runs. If None, runs will be non-deterministic.
+        """
         # Type validation
         if not isinstance(model_name, str):
             raise TypeError(
@@ -289,6 +302,11 @@ class AIScientistFramework:
             hypotheses_per_generation
         )
         self.evolution_top_k: int = evolution_top_k
+        
+        # Set random seed for reproducibility
+        if seed is not None:
+            random.seed(seed)
+            logger.info(f"Random seed set to: {seed}")
 
         # Execution metrics
         self.start_time: Optional[float] = None
@@ -1254,13 +1272,26 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
             return hypotheses
 
         start_time = time.time()
+        
+        # Select competitors for this tournament based on tournament_size
+        if len(hypotheses) > self.tournament_size:
+            competitors = random.sample(hypotheses, self.tournament_size)
+            logger.info(
+                f"Tournament size limited to {self.tournament_size} competitors from {len(hypotheses)} total hypotheses"
+            )
+        else:
+            competitors = hypotheses
+            logger.info(
+                f"Using all {len(hypotheses)} hypotheses as competitors (population smaller than tournament_size={self.tournament_size})"
+            )
+        
         tournament_rounds = (
-            len(hypotheses) * 3
-        )  # 3 rounds per hypothesis
+            len(competitors) * 3
+        )  # 3 rounds per competitor
         k_factor = 24  # K-factor to control Elo update speed
 
         logger.info(
-            f"Starting tournament phase: {len(hypotheses)} hypotheses, {tournament_rounds} rounds"
+            f"Starting tournament phase: {len(competitors)} competitors, {tournament_rounds} rounds"
         )
 
         valid_rounds = 0
@@ -1268,8 +1299,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
 
         for round_num in range(tournament_rounds):
             try:
-                # Randomly select two different hypotheses for a match
-                h1, h2 = random.sample(hypotheses, 2)
+                # Randomly select two different hypotheses for a match from competitors
+                h1, h2 = random.sample(competitors, 2)
 
                 # Double-check they're different (random.sample should guarantee this)
                 if h1 is h2 or h1.text == h2.text:
