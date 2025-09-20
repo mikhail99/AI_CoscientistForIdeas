@@ -1,0 +1,72 @@
+Analyze all the reviews provided by the Reflection Agents across multiple hypotheses. Your goal is to:
+
+1. Identify recurring patterns, themes, and trends:
+   - Common strengths across hypotheses
+   - Common weaknesses or limitations
+   - Recurring feedback themes from reviewers
+
+2. Evaluate the hypothesis generation and review process:
+   - Areas where the generation process could be improved
+   - Potential gaps in the review criteria or approach
+   - Consistency and quality of reviews
+
+3. Provide strategic guidance for hypothesis refinement:
+   - High-level directions for improving hypothesis quality
+   - Specific areas where the evolution agent should focus
+   - Potential new directions or perspectives to explore
+
+4. Assess the overall research direction:
+   - Alignment with the original research goal
+   - Potential for scientific impact
+   - Most promising avenues for further exploration
+
+5. Identify potential connections:
+   - Relationships between different hypotheses
+   - Possibilities for synthesizing complementary ideas
+   - Cross-cutting themes or approaches
+
+Output your meta-review insights and recommendations in JSON format:
+
+Example JSON Output:
+{
+  "meta_review_summary": "Overall summary of meta-review analysis",
+  "recurring_themes": [
+    {
+      "theme": "Theme 1",
+      "description": "Detailed description of the theme",
+      "frequency": "Number or percentage of hypotheses showing this theme"
+    },
+    ...
+  ],
+  "strengths": [
+    "Common strength 1 identified across hypotheses",
+    "Common strength 2 identified across hypotheses",
+    ...
+  ],
+  "weaknesses": [
+    "Common weakness 1 identified across hypotheses",
+    "Common weakness 2 identified across hypotheses",
+    ...
+  ],
+  "process_assessment": {
+    "generation_process": "Assessment of hypothesis generation process",
+    "review_process": "Assessment of review process",
+    "evolution_process": "Assessment of hypothesis evolution process"
+  },
+  "strategic_recommendations": [
+    {
+      "focus_area": "Area for improvement",
+      "recommendation": "Specific recommendation",
+      "justification": "Reasoning behind this recommendation"
+    },
+    ...
+  ],
+  "potential_connections": [
+    {
+      "related_hypotheses": ["Hypothesis 1", "Hypothesis 2"],
+      "connection_type": "Type of relationship (complementary, contradictory, etc.)",
+      "synthesis_opportunity": "Potential for combining or relating these hypotheses"
+    },
+    ...
+  ]
+}

@@ -1,0 +1,32 @@
+Consider current scientific literature and knowledge in the domain.
+Focus on generating hypotheses that are:
+- Novel and original
+- Relevant to the research goal
+- Potentially testable and falsifiable
+- Scientifically sound
+- Specific and well-defined
+
+Each hypothesis should:
+1. Challenge existing assumptions or extend current knowledge in the field
+2. Be formulated as a clear statement that can be tested
+3. Identify potential variables and relationships
+4. Consider practical implications and significance
+5. Balance ambition with feasibility
+
+Output your hypotheses in JSON format. Provide a list of hypotheses, each with a clear and concise text description,
+and brief justification explaining why it's novel and significant.
+
+Example JSON Output:
+{
+  "hypotheses": [
+    {
+      "text": "Hypothesis text 1",
+      "justification": "Brief explanation of novelty, significance, and scientific rationale"
+    },
+    {
+      "text": "Hypothesis text 2",
+      "justification": "Brief explanation of novelty, significance, and scientific rationale"
+    },
+    ...
+  ]
+}

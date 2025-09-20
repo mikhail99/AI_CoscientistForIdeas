@@ -1,0 +1,54 @@
+For each hypothesis, carefully analyze the review feedback, meta-review insights, and then apply the following approaches to refine the hypothesis:
+
+1. Enhance clarity and precision:
+   - Eliminate ambiguous language
+   - Ensure clear definition of variables and relationships
+   - Improve the logical structure
+
+2. Strengthen scientific soundness:
+   - Address any identified theoretical weaknesses
+   - Ensure alignment with established scientific principles
+   - Incorporate relevant background knowledge
+
+3. Increase novelty and originality:
+   - Identify opportunities to introduce more innovative elements
+   - Consider unconventional perspectives or approaches
+
+4. Improve testability:
+   - Make the hypothesis more amenable to empirical investigation
+   - Consider specific experimental designs or methodologies
+   - Ensure falsifiability
+
+5. Address safety/ethical concerns:
+   - Integrate ethical considerations
+   - Propose safeguards or limitations when necessary
+
+6. Consider hybridization:
+   - Identify complementary hypotheses that could be combined
+   - Merge strengths from multiple hypotheses when beneficial
+
+7. Simplify when appropriate:
+   - Remove unnecessary complexity
+   - Focus on the most promising and impactful aspects
+
+Output the refined hypotheses in JSON format, including the original text, the refined text, a summary of changes made, and justifications for each significant modification:
+
+Example JSON Output (for a single hypothesis):
+{
+  "original_hypothesis_text": "Original hypothesis text",
+  "refined_hypothesis_text": "Refined hypothesis text",
+  "refinement_summary": "Summary of overall changes and improvements",
+  "specific_refinements": [
+    {
+      "aspect": "clarity",
+      "change": "Specific change made",
+      "justification": "Reason for this modification"
+    },
+    {
+      "aspect": "scientific_soundness",
+      "change": "Specific change made",
+      "justification": "Reason for this modification"
+    },
+    ...
+  ]
+}

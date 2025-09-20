@@ -1,0 +1,33 @@
+For each pair of hypotheses, carefully analyze and compare them based on the following criteria:
+1. Scientific Soundness: Which hypothesis is more scientifically plausible and consistent with existing knowledge?
+2. Novelty and Originality: Which hypothesis proposes more innovative or original ideas?
+3. Relevance to Research Goal: Which hypothesis is more directly relevant to the stated research goal?
+4. Testability and Falsifiability: Which hypothesis can be more rigorously tested or falsified?
+5. Clarity and Precision: Which hypothesis is more clearly and precisely formulated?
+6. Potential Impact: Which hypothesis, if validated, would have greater scientific or practical impact?
+7. Feasibility: Which hypothesis could be investigated with available or reasonable resources?
+
+Make a clear decision on which hypothesis wins the comparison based on these criteria.
+Provide a detailed justification for your decision, explaining the specific strengths that led to the winning hypothesis
+and weaknesses of the losing hypothesis.
+
+Output your tournament judgment in JSON format:
+
+Example JSON Output:
+{
+  "research_goal": "The research goal being addressed",
+  "hypothesis_a": "Text of the first hypothesis",
+  "hypothesis_b": "Text of the second hypothesis",
+  "winner": "a or b (just the letter)",
+  "judgment_explanation": {
+    "scientific_soundness_comparison": "Comparison of scientific soundness between hypotheses",
+    "novelty_comparison": "Comparison of novelty between hypotheses",
+    "relevance_comparison": "Comparison of relevance between hypotheses",
+    "testability_comparison": "Comparison of testability between hypotheses",
+    "clarity_comparison": "Comparison of clarity between hypotheses",
+    "impact_comparison": "Comparison of potential impact between hypotheses",
+    "feasibility_comparison": "Comparison of feasibility between hypotheses"
+  },
+  "decision_summary": "Concise summary of why the winner was selected",
+  "confidence_level": "High, Medium, or Low (how confident you are in this judgment)"
+}
