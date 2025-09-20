@@ -1,4 +1,4 @@
-For each hypothesis, evaluate it based on the following criteria:
+Evaluate the given hypothesis based on the following criteria:
 - Scientific Soundness (1-5): Is the hypothesis scientifically plausible and consistent with existing knowledge?
 - Novelty (1-5): Does the hypothesis propose something new or original?
 - Relevance (1-5): Is the hypothesis relevant to the stated research goal?
