@@ -33,9 +33,9 @@ def main():
         model_name="ollama_chat/qwen3:4b",
         max_iterations=2,  # Reduced iterations for example run
         verbose=True,
-        hypotheses_per_generation=5,
-        tournament_size=4,
-        evolution_top_k=3,
+        hypotheses_per_generation=2,
+        tournament_size=2,
+        evolution_top_k=2,
     )
     
     # Define a research goal
