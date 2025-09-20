@@ -36,7 +36,7 @@ def main():
     )
     
     # Define a research goal
-    research_goal = "Develop novel approaches for on device low lite image denoising"
+    research_goal = "Determine the main cause(s) of climate change"
     
     # Run the research workflow
     results = scientist.run_research_workflow(research_goal)

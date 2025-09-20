@@ -12,7 +12,14 @@ from .main import AIScientistFramework, Hypothesis
 from .utils.prompt_loader import load_task_semantic_enhanced
 
 # Import for semantic search
-from .utils.chroma_retriever import ChromaRetriever
+# from .utils.chroma_retriever import ChromaRetriever
+
+
+class MockPaperRetriever:
+    """Mock paper retriever that returns a placeholder literature review."""
+    def forward(self, query: str) -> str:
+        logger.info(f"Mock paper retriever received query: {query}")
+        return f"(No literature for query: {query})"
 
 
 class SemanticEnhancedAIScientistFramework(AIScientistFramework):
@@ -45,7 +52,8 @@ class SemanticEnhancedAIScientistFramework(AIScientistFramework):
         )
         
         # Initialize paper retriever for semantic search
-        self.paper_retriever = ChromaRetriever(collection_name="HFDaily", k=3)
+        # self.paper_retriever = ChromaRetriever(collection_name="HFDaily", k=3)
+        self.paper_retriever = MockPaperRetriever()
         
         logger.info("SemanticEnhancedAIScientistFramework initialized with semantic search capabilities")
 
@@ -84,13 +92,11 @@ class SemanticEnhancedAIScientistFramework(AIScientistFramework):
         Returns:
             Prompt with relevant literature review injected
         """
-        relevant_literature = self._get_relevant_literature_review(query)
-        try:
-            return prompt.replace("{relevant_literature}", relevant_literature)
-        except KeyError:
-            # If the prompt doesn't have {relevant_literature} placeholder, return as is
-            logger.warning("Prompt doesn't have {relevant_literature} placeholder, returning original prompt")
-            return prompt
+        if "{relevant_literature}" in prompt:
+            relevant_literature = self._get_relevant_literature_review(query)
+            prompt = prompt.replace("{relevant_literature}", relevant_literature)
+        
+        return prompt
 
     def _get_generation_agent_prompt(self) -> str:
         """Enhanced prompt for the Hypothesis Generation Agent with semantic search context."""
