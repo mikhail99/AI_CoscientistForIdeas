@@ -16,14 +16,14 @@ from ai_coscientist.main import AIScientistFramework
 ai_coscientist = AIScientistFramework(
     model_name="ollama_chat/qwen3:4b",
     max_iterations=2,  # Reduced iterations for example run
-    verbose=False,  # Set to True for detailed logs
-    hypotheses_per_generation=10,
-    tournament_size=8,
+    verbose=True,
+    hypotheses_per_generation=5,
+    tournament_size=4,
     evolution_top_k=3,
 )
 
 # Define a research goal
-research_goal = "Develop novel hypotheses for Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+research_goal = "Determine the main cause(s) of climate change"
 
 # Run the research workflow
 results = ai_coscientist.run_research_workflow(research_goal)

@@ -413,6 +413,39 @@ class AIScientistFramework:
             logger.error(f"Failed to initialize agents: {e}")
             raise
 
+    def _create_fresh_agent(self, agent_template: Agent) -> Agent:
+        """
+        Create a fresh agent instance with the same parameters as the template agent.
+        
+        Args:
+            agent_template: The agent to use as a template for creating a fresh agent
+            
+        Returns:
+            A fresh agent instance with the same parameters
+        """
+        return Agent(
+            agent_name=agent_template.agent_name,
+            system_prompt=agent_template.system_prompt,
+            model_name=agent_template.model_name,
+            max_loops=agent_template.max_loops,
+            saved_state_path=agent_template.saved_state_path,
+            verbose=agent_template.verbose,
+        )
+
+    def _run_agent_fresh(self, agent_template: Agent, input_data: str) -> str:
+        """
+        Create a fresh agent and run it with the given input to ensure no conversation history.
+        
+        Args:
+            agent_template: The agent to use as a template for creating a fresh agent
+            input_data: The input data to run the agent with
+            
+        Returns:
+            The response from the agent
+        """
+        fresh_agent = self._create_fresh_agent(agent_template)
+        return fresh_agent.run(input_data)
+
     def _get_generation_agent_prompt(self) -> str:
         """Prompt for the Hypothesis Generation Agent."""
         header = """You are a Hypothesis Generation Agent in an AI Co-scientist framework.
@@ -635,8 +668,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
             },
         }
         logger.debug("Requesting research plan from supervisor")
-        supervisor_response = self.supervisor_agent.run(
-            json.dumps(supervisor_input)
+        supervisor_response = self._run_agent_fresh(
+            self.supervisor_agent, json.dumps(supervisor_input)
         )
 
         # Handle empty responses from supervisor agent
@@ -663,8 +696,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
         logger.debug(
             "Running hypothesis generation with supervisor guidance"
         )
-        generation_response = self.generation_agent.run(
-            json.dumps(generation_input)
+        generation_response = self._run_agent_fresh(
+            self.generation_agent, json.dumps(generation_input)
         )
 
         # Handle empty responses from agent
@@ -693,8 +726,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
                 "research_goal": research_goal,
                 "count": self.hypotheses_per_generation,
             }
-            fallback_response = self.generation_agent.run(
-                json.dumps(fallback_input)
+            fallback_response = self._run_agent_fresh(
+                self.generation_agent, json.dumps(fallback_input)
             )
 
             # Handle empty fallback response
@@ -807,8 +840,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
                 logger.debug(
                     f"Reviewing hypothesis {i+1}/{len(hypotheses)}"
                 )
-                review_response = self.reflection_agent.run(
-                    json.dumps(review_input)
+                review_response = self._run_agent_fresh(
+                    self.reflection_agent, json.dumps(review_input)
                 )
 
                 # Handle empty responses from reflection agent
@@ -898,8 +931,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
             for h in reviewed_hypotheses
         ]
         logger.debug("Running hypothesis ranking agent")
-        ranking_response = self.ranking_agent.run(
-            json.dumps({"hypotheses_for_ranking": ranking_input})
+        ranking_response = self._run_agent_fresh(
+            self.ranking_agent, json.dumps({"hypotheses_for_ranking": ranking_input})
         )
         self.conversation.add(
             role=self.ranking_agent.agent_name,
@@ -1009,8 +1042,8 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
                 logger.debug(
                     f"Evolving hypothesis {i+1}/{len(top_hypotheses)}"
                 )
-                evolution_response = self.evolution_agent.run(
-                    json.dumps(evolution_input)
+                evolution_response = self._run_agent_fresh(
+                    self.evolution_agent, json.dumps(evolution_input)
                 )
 
                 # Fallback if evolution agent returns nothing
@@ -1125,9 +1158,10 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
         logger.debug(
             f"Collected {len(all_reviews_for_meta)} reviews for meta-analysis"
         )
-        meta_review_response = self.meta_review_agent.run(
-            json.dumps({"reviews": all_reviews_for_meta})
+        meta_review_response = self._run_agent_fresh(
+            self.meta_review_agent, json.dumps({"reviews": all_reviews_for_meta})
         )
+
         self.conversation.add(
             role=self.meta_review_agent.agent_name,
             content=meta_review_response,
@@ -1188,9 +1222,10 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
         logger.debug(
             f"Analyzing similarity for {len(hypothesis_texts)} hypothesis texts"
         )
-        proximity_response = self.proximity_agent.run(
-            json.dumps({"hypotheses_texts": hypothesis_texts})
+        proximity_response = self._run_agent_fresh(
+            self.proximity_agent, json.dumps({"hypotheses_texts": hypothesis_texts})
         )
+
         self.conversation.add(
             role=self.proximity_agent.agent_name,
             content=proximity_response,
@@ -1321,9 +1356,10 @@ This helps in clustering related hypotheses and de-duplicating similar ones to e
                 logger.debug(
                     f"Tournament round {round_num+1}/{tournament_rounds}"
                 )
-                tournament_response = self.tournament_agent.run(
-                    json.dumps(tournament_input)
+                tournament_response = self._run_agent_fresh(
+                    self.tournament_agent, json.dumps(tournament_input)
                 )
+
                 self.conversation.add(
                     role=self.tournament_agent.agent_name,
                     content=tournament_response,
