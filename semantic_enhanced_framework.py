@@ -38,8 +38,20 @@ class SemanticEnhancedAIScientistFramework(AIScientistFramework):
         tournament_size: int = 8,
         hypotheses_per_generation: int = 10,
         evolution_top_k: int = 3,
+        seed: Optional[int] = None,
     ) -> None:
-        """Initialize the SemanticEnhancedAIScientistFramework system with configuration parameters."""
+        """Initialize the SemanticEnhancedAIScientistFramework system with configuration parameters.
+        
+        Args:
+            model_name: Name of the LLM model to use for agents.
+            max_iterations: Maximum number of iterations for the research workflow.
+            base_path: Base path for saving agent states.
+            verbose: Enable verbose logging.
+            tournament_size: Number of hypotheses to include in each tournament round.
+            hypotheses_per_generation: Number of hypotheses to generate initially.
+            evolution_top_k: Number of top hypotheses to evolve in each iteration.
+            seed: Random seed for reproducible runs. If None, runs will be non-deterministic.
+        """
         # Initialize the parent class
         super().__init__(
             model_name=model_name,
@@ -49,6 +61,7 @@ class SemanticEnhancedAIScientistFramework(AIScientistFramework):
             tournament_size=tournament_size,
             hypotheses_per_generation=hypotheses_per_generation,
             evolution_top_k=evolution_top_k,
+            seed=seed,
         )
         
         # Initialize paper retriever for semantic search

@@ -30,9 +30,12 @@ def main():
     # Initialize the semantic enhanced AI Co-scientist framework
     # Use local Ollama model with proper provider specification
     scientist = SemanticEnhancedAIScientistFramework(
-        model_name="ollama/qwen3:4b",  # Using local Ollama model with proper provider prefix
-        max_iterations=2,
-        verbose=True
+        model_name="ollama_chat/qwen3:4b",
+        max_iterations=2,  # Reduced iterations for example run
+        verbose=True,
+        hypotheses_per_generation=5,
+        tournament_size=4,
+        evolution_top_k=3,
     )
     
     # Define a research goal
