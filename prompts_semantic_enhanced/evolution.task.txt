@@ -1,4 +1,4 @@
-For each hypothesis, carefully analyze the review feedback, meta-review insights, and then apply the following approaches to refine the hypothesis:
+For the given hypothesis, carefully analyze the review feedback, meta-review insights, and then apply the following approaches to refine the hypothesis:
 
 1. Enhance clarity and precision:
    - Eliminate ambiguous language
